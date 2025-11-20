@@ -1,0 +1,105 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NIKOLAI — Hotel </title>>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-overlay">
+      <nav class="nav">
+        <div class="brand">NIKOLA</div>
+        <ul class="nav-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#rooms">Rooms</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero-content">
+        <h1 class="title">NIKOLA</h1>
+        <p class="subtitle">More than a stay — an experience</p>
+
+        <form class="booking" action="#" onsubmit="event.preventDefault(); alert('Check availability clicked!');">
+          <div class="booking-row">
+            <label class="small">Check-in date<input type="date" name="checkin" required></label>
+            <label class="small">Check-out date<input type="date" name="checkout" required></label>
+            <label class="small">Room
+              <select name="room">
+                <option>Suite</option>
+                <option>Deluxe</option>
+                <option>Standard</option>
+              </select>
+            </label>
+            <label class="small">Guests
+              <select name="guests">
+                <option>1 adult</option>
+                <option>2 adults</option>
+                <option>3 adults</option>
+              </select>
+            </label>
+            <button class="cta">Check availability</button>
+          </div>
+        </form>
+
+      </div>
+
+      <button class="play">▶</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="rooms" class="cards">
+      <article class="card">
+        <img src="deluk suite.jpeg" alt="room">
+        <h3>Deluxe Suite</h3>
+        <p>Comfortable room with big view and king-size bed.</p>
+      </article>
+      <article class="card">
+        <img src="pool.jpeg" alt="pool">
+        <h3>Infinity Pool</h3>
+        <p>Relax at our pool during sunset with cocktails.</p>
+      </article>
+      <article class="card">
+        <img src="dining.jpeg" alt="dining">
+        <h3>Gourmet Dining</h3>
+        <p>Local flavours prepared by top chefs.</p>
+      </article>
+    </section>
+
+    <section id="about" class="text-block">
+      <h2>About Nikola</h2>
+      <p>
+        NIKOLA merupakan hotel yang pertama terbesar termegah di dunia
+      </p>
+      
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <p>Alamat: Jalan albuquerque No. 111 — Telp: +65 876530 0965 234</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© Roxandrea — Demo</p>
+  </footer>
+
+  <script>
+    const form = document.querySelector('.booking');
+    const checkin = form.querySelector('input[name="checkin"]');
+    const checkout = form.querySelector('input[name="checkout"]');
+    checkin.addEventListener('change', () => {
+      if (checkin.value) {
+        checkout.min = checkin.value;
+      }
+    });
+  </script>
+</body>
+</html>
+
+
